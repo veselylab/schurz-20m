@@ -25,11 +25,12 @@ canvas{display:block;width:100%;height:100%}
 <style>
 /* Rozložení: jedna osa, boční okraj 24 px, mezery mezi skupinami rostou s výškou displeje.
    Řádky: název | stupnice | knoflík + VFO | ovládání | štítek; mezi nimi pružné mezery. */
-main{--k:clamp(140px,29.5vh,224px);--p:clamp(96px,15.6vh,120px);height:100%;max-width:540px;margin:0 auto;display:grid;justify-items:center;
-  grid-template:auto minmax(6px,1fr) auto minmax(0,.3fr) auto minmax(8px,1.15fr) auto minmax(8px,.95fr) auto/minmax(0,1fr);
+main{--t:clamp(28px,4.8vh,36px);--k:clamp(140px,29.5vh,224px);--p:clamp(96px,15.6vh,120px);height:100%;max-width:540px;margin:0 auto;display:grid;justify-items:center;
+  grid-template:auto minmax(0,.17fr) auto minmax(0,.17fr) auto minmax(8px,1.15fr) auto minmax(8px,.95fr) auto/minmax(0,1fr);
   padding:max(24px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
 h1{grid-row:1}.dial{grid-row:3}.tune{grid-row:5}.ctl{grid-row:7}.badge{grid-row:9}
-.dial{width:min(300px,80%,42vh)}
+/* horní okraj vyrovnává vnitřní okraje stupnice a knoflíku, takže mezera název–stupnice = stupnice–knoflík */
+.dial{width:min(300px,80%,42vh);margin-top:calc(min(300px,80%,42vh)*.0811 + var(--k)*.055 - var(--t)*.19)}
 .win{aspect-ratio:370/196;position:relative}
 .mhz{position:absolute;left:90.8%;top:84.7%;margin:0;pointer-events:none;transform:translate(-50%,-50%) rotate(21.6deg) translateX(.78em)}
 .mhz,.vfo{font-size:21px;line-height:1;letter-spacing:.5px;-webkit-text-stroke:.35px var(--print)}
@@ -129,7 +130,7 @@ h1{grid-row:1}.dial{grid-row:3}.tune{grid-row:5}.ctl{grid-row:7}.badge{grid-row:
 /* telefon na šířku: vlevo stupnice a ovládání, vpravo knoflík */
 @media (orientation:landscape) and (max-height:520px){
   main{--k:min(66vh,40vw);--p:clamp(88px,27vh,120px);max-width:860px;grid-template:auto minmax(0,1fr) auto auto/minmax(0,1.1fr) minmax(0,1fr);column-gap:20px;padding-block:12px}
-  h1{font-size:24px}.dial{grid-row:2;align-self:center;width:min(100%,66vh)}.ctl{grid-row:3/span 2}
+  h1{font-size:24px}.dial{grid-row:2;align-self:center;width:min(100%,66vh);margin:0}.ctl{grid-row:3/span 2}
   .tune{grid-area:1/2/4/3;align-self:center}.badge{grid-area:4/2;margin-top:8px}
 }
 </style>
