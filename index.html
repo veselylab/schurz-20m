@@ -56,6 +56,7 @@ h1{grid-row:1}.dial{grid-row:3}.tune{grid-row:5}.ctl{grid-row:7}.badge{grid-row:
 /* dvě stejně vysoké černé destičky: vlevo KEY TONE, vpravo PWR */
 .ctl{width:min(100% - 24px,420px);display:grid;grid-template-columns:minmax(0,1fr) 96px;column-gap:14px}
 .ctl h2{margin:0 0 9px;text-align:center;font-weight:400;font-size:19px;line-height:1;letter-spacing:.6px;-webkit-text-stroke:.3px var(--print)}
+.ctl h2.left{text-align:left;margin-left:-1px}
 .plate{height:var(--p);border-radius:8px;
   background:linear-gradient(157deg,#3a3b3f,#1b1c1e 30%,#0c0c0d 60%,#151617);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.26),inset 1px 0 0 rgba(255,255,255,.1),inset 0 -1px 0 #000,0 1px 1px #000,2px 5px 9px rgba(0,0,0,.65)}
@@ -90,7 +91,7 @@ h1{grid-row:1}.dial{grid-row:3}.tune{grid-row:5}.ctl{grid-row:7}.badge{grid-row:
       <radialGradient id="gGlow"><stop offset=".2" stop-color="#2cff4e" stop-opacity=".4"/><stop offset=".5" stop-color="#2cff4e" stop-opacity=".12"/><stop offset="1" stop-color="#2cff4e" stop-opacity="0"/></radialGradient>
     </defs></svg>
     <div>
-      <h2>KEY TONE</h2>
+      <h2 class="left">KEY TONE</h2>
       <div class="plate tone">
         <dl><div><dt>QSV</dt><dd id="r1"></dd></div><div><dt>LOCK</dt><dd id="g1"></dd></div></dl>
         <p class="cal">CAL REQ FOR RX: KEY VVV TO LOCK AF</p>
