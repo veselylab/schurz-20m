@@ -6,7 +6,7 @@ Virtuální CW rig pro nácvik telegrafních spojení na 20 m. Homebrew by OK1JD
 
 ![Čelní panel](nahled.jpg)
 
-## Stav: test GUI (v0.1)
+## Stav: test GUI (v0.2)
 
 Zatím jde jen o čelní panel, bez zvuku a bez mikrofonu.
 
@@ -14,13 +14,13 @@ Co funguje:
 
 - **VFO** – knoflík se točí prstem za dolík, po švihnutí se dotáčí jako setrvačník. Jedna otáčka je 10 kHz, na krajích segmentu je doraz.
 - **Stupnice** – otáčí se současně s knoflíkem, 14.000–14.070 MHz, výchozí naladění 14.060.
-- **PWR** – v poloze OFF zhasne stupnice i obě kontrolky.
+- **ON/OFF** – v poloze OFF zhasne stupnice i kontrolka QSV.
 
 Na počítači se ladí myší, kolečkem nebo šipkami (šipky po 0,1 kHz, Page Up a Page Down po 1 kHz).
 
 Co zatím jen vypadá:
 
-- **KEY TONE** – kontrolky QSV a LOCK svítí pořád. Později bude QSV znamenat, že rig čeká na kalibraci (`VVV`), a LOCK, že zachytil tón bzučáku.
+- **QSV a LOCK** – po zapnutí svítí QSV, LOCK je zhasnutý. Později bude QSV znamenat, že rig čeká na kalibraci (`VVV`), a LOCK, že zachytil tón bzučáku.
 
 ## Co bude dál
 
