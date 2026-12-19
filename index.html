@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<title>Schurz 20 m</title>
+<meta name="description" content="Schurz 20 m: virtuální CW rig pro nácvik spojení. Test GUI: ladicí knoflík, analogová stupnice 14.000–14.070 MHz a vypínač.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#121314">
+<style>
+/* Světlo na celém panelu dopadá shora zleva. Bílou stupnici osvětluje zespodu bílá žárovička. */
+/* Písmo: D-DIN podle normy DIN 1451 (1936). (c) Datto Inc., licence SIL OFL 1.1, github.com/amcchord/datto-d-din. Upravený výběr znaků, proto jiný název. */
+@font-face{font-family:"DIN eng";src:url(data:font/woff2;base64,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) format("woff2")}
+@font-face{font-family:"DIN mittel";src:url(data:font/woff2;base64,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) format("woff2")}
+:root{color-scheme:dark;--panel:#17181a;--print:#e9e7e2}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
+body{background-color:var(--panel);color:var(--print);font:16px/1.3 "DIN mittel",Bahnschrift,"DIN Alternate",system-ui,sans-serif;
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+h1{margin:0;text-align:center;white-space:nowrap;font-weight:400;font-size:clamp(28px,4.8vh,36px);line-height:1;letter-spacing:1.5px;-webkit-text-stroke:.5px var(--print)}
+canvas{display:block;width:100%;height:100%}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+/* Rozložení: jedna osa, boční okraj 24 px, mezery mezi skupinami rostou s výškou displeje.
+   Řádky: název | stupnice | knoflík + VFO | ovládání | štítek; mezi nimi pružné mezery. */
+main{--k:clamp(140px,29.5vh,224px);--p:clamp(96px,15.6vh,120px);height:100%;max-width:540px;margin:0 auto;display:grid;justify-items:center;
+  grid-template:auto minmax(6px,1fr) auto minmax(0,.3fr) auto minmax(8px,1.15fr) auto minmax(8px,.95fr) auto/minmax(0,1fr);
+  padding:max(24px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+h1{grid-row:1}.dial{grid-row:3}.tune{grid-row:5}.ctl{grid-row:7}.badge{grid-row:9}
+.dial{width:min(300px,80%,42vh)}
+.win{aspect-ratio:370/196;position:relative}
+.mhz{position:absolute;left:90.8%;top:84.7%;margin:0;pointer-events:none;transform:translate(-50%,-50%) rotate(21.6deg) translateX(.78em)}
+.mhz,.vfo{font-size:21px;line-height:1;letter-spacing:.5px;-webkit-text-stroke:.35px var(--print)}
+</style>
+<main>
+  <h1>Schurz 20&nbsp;m</h1>
+  <section class="dial" aria-label="Stupnice">
+    <div class="win"><canvas id="scale" aria-hidden="true"></canvas><p class="mhz">MHz</p></div>
+  </section>
+
+<style>
+.tune{display:grid;justify-items:center}
+#knob{width:var(--k);height:var(--k);border-radius:50%;touch-action:none;cursor:grab;outline:none}
+#knob.held{cursor:grabbing}
+#knob:focus-visible{box-shadow:inset 0 0 0 2px #e9e7e2}
+.vfo{margin:2px 0 0;text-align:center;pointer-events:none}
+</style>
+  <section class="tune">
+    <canvas id="knob" role="slider" tabindex="0" aria-label="VFO, ladění" aria-valuemin="14000" aria-valuemax="14070" aria-valuenow="14060" aria-valuetext="14 060,0 kHz"></canvas>
+    <p class="vfo" id="vfo">VFO</p>
+  </section>
+
+<style>
+/* dvě stejně vysoké černé destičky: vlevo KEY TONE, vpravo PWR */
+.ctl{width:min(100% - 24px,420px);display:grid;grid-template-columns:minmax(0,1fr) 96px;column-gap:14px}
+.ctl h2{margin:0 0 9px;text-align:center;font-weight:400;font-size:19px;line-height:1;letter-spacing:.6px;-webkit-text-stroke:.3px var(--print)}
+.plate{height:var(--p);border-radius:8px;
+  background:linear-gradient(157deg,#3a3b3f,#1b1c1e 30%,#0c0c0d 60%,#151617);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.26),inset 1px 0 0 rgba(255,255,255,.1),inset 0 -1px 0 #000,0 1px 1px #000,2px 5px 9px rgba(0,0,0,.65)}
+.tone{display:grid;grid-template-rows:minmax(0,1fr) auto;padding:4px 8px 9px}
+.tone dl{margin:0;display:flex;justify-content:space-evenly;align-items:center}
+.tone dl div{display:flex;flex-direction:row-reverse;align-items:center;gap:4px}
+.tone dt{font-size:18px;line-height:1;letter-spacing:.5px;-webkit-text-stroke:.35px var(--print)}
+.tone dd{margin:0}.tone dd svg{display:block;height:calc(var(--p)*.34);width:auto;overflow:visible}
+.cal{margin:0;padding:5px 2px 4px;border:1px solid rgba(233,231,226,.75);border-radius:3px;text-align:center;font-size:12px;line-height:1.2;letter-spacing:.35px;text-wrap:balance}
+@media (max-width:389px){.cal{font-size:11px}}
+#power{all:unset;box-sizing:border-box;cursor:pointer;display:block;height:100%;width:100%;padding:7px 0;touch-action:manipulation;border-radius:8px}
+#power:focus-visible{outline:2px solid var(--print)}
+#power svg{display:block;height:100%;width:100%;overflow:visible}
+#power text{font-size:22px;letter-spacing:.5px;fill:var(--print);stroke:var(--print);stroke-width:.55px;stroke-linejoin:round}
+#bat{transform-origin:42px 70px;transition:transform .11s ease-in}
+#tip{transition:transform .11s ease-in}
+[aria-checked=false] #bat{transform:scaleY(-1)}
+[aria-checked=false] #tip{transform:translateY(72px)}
+.off .lit{display:none}
+</style>
+  <section class="ctl" aria-label="Kontrolky a vypínač">
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+      <linearGradient id="ni" x1=".2" y1="0" x2=".8" y2="1"><stop offset="0" stop-color="#f4f4f2"/><stop offset=".28" stop-color="#9c9d9f"/><stop offset=".5" stop-color="#4b4c4f"/><stop offset=".7" stop-color="#8b8c8e"/><stop offset="1" stop-color="#2a2b2d"/></linearGradient>
+      <linearGradient id="nj" x1=".2" y1="0" x2=".8" y2="1"><stop offset="0" stop-color="#3a3b3d"/><stop offset=".5" stop-color="#85868a"/><stop offset="1" stop-color="#d9dadb"/></linearGradient>
+      <linearGradient id="bar" x1="0" x2="1"><stop offset="0" stop-color="#6d6e71"/><stop offset=".22" stop-color="#fbfbfa"/><stop offset=".42" stop-color="#b3b4b6"/><stop offset=".72" stop-color="#3c3d40"/><stop offset=".9" stop-color="#77787b"/><stop offset="1" stop-color="#29292b"/></linearGradient>
+      <radialGradient id="ball" cx=".36" cy=".28" r=".78"><stop offset="0" stop-color="#fff"/><stop offset=".22" stop-color="#dcdddd"/><stop offset=".5" stop-color="#8a8b8e"/><stop offset=".78" stop-color="#37383a"/><stop offset="1" stop-color="#6b6c6f"/></radialGradient>
+      <radialGradient id="rOn" cx=".5" cy=".54" r=".55"><stop offset="0" stop-color="#fff3df"/><stop offset=".2" stop-color="#ffb08a"/><stop offset=".45" stop-color="#ff3a22"/><stop offset=".8" stop-color="#c50d08"/><stop offset="1" stop-color="#6a0403"/></radialGradient>
+      <radialGradient id="gOn" cx=".5" cy=".54" r=".55"><stop offset="0" stop-color="#fbffe6"/><stop offset=".2" stop-color="#b9ff9a"/><stop offset=".45" stop-color="#35e04a"/><stop offset=".8" stop-color="#0a8f2a"/><stop offset="1" stop-color="#034012"/></radialGradient>
+      <radialGradient id="rOff" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#6b1410"/><stop offset="1" stop-color="#1c0303"/></radialGradient>
+      <radialGradient id="gOff" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#17461f"/><stop offset="1" stop-color="#041207"/></radialGradient>
+      <radialGradient id="rGlow"><stop offset=".2" stop-color="#ff2a14" stop-opacity=".5"/><stop offset=".5" stop-color="#ff2a14" stop-opacity=".15"/><stop offset="1" stop-color="#ff2a14" stop-opacity="0"/></radialGradient>
+      <radialGradient id="gGlow"><stop offset=".2" stop-color="#2cff4e" stop-opacity=".4"/><stop offset=".5" stop-color="#2cff4e" stop-opacity=".12"/><stop offset="1" stop-color="#2cff4e" stop-opacity="0"/></radialGradient>
+    </defs></svg>
+    <div>
+      <h2>KEY TONE</h2>
+      <div class="plate tone">
+        <dl><div><dt>QSV</dt><dd id="r1"></dd></div><div><dt>LOCK</dt><dd id="g1"></dd></div></dl>
+        <p class="cal">CAL REQ FOR RX: KEY VVV TO LOCK AF</p>
+      </div>
+    </div>
+    <div>
+      <h2>PWR</h2>
+      <div class="plate">
+        <button id="power" role="switch" aria-checked="true" aria-label="Napájení">
+      <svg viewBox="0 0 84 136" aria-hidden="true">
+        <text x="42" y="16" text-anchor="middle">ON</text><text x="42" y="133" text-anchor="middle">OFF</text>
+        <circle cx="44" cy="74" r="23" fill="#000" opacity=".35"/><circle cx="43.4" cy="73" r="22" fill="#000" opacity=".45"/>
+        <circle cx="42" cy="70" r="21" fill="url(#ni)"/><circle cx="42" cy="70" r="19.6" fill="#77787b"/><circle cx="42" cy="70" r="19.6" fill="url(#nj)" opacity=".75"/>
+        <g id="nut"></g>
+        <circle cx="42" cy="70" r="10.6" fill="url(#ni)"/><circle cx="42" cy="70" r="8.6" fill="#0a0a0b"/>
+        <g id="bat"><g stroke="#000" stroke-linecap="round"><path d="M43 70 50 39" stroke-width="18" opacity=".14"/><path d="M43 70 49 39" stroke-width="13" opacity=".2"/></g><path d="M37 72 34 36a8 8 0 0 1 16 0L47 72a5 4 0 0 1-10 0Z" fill="url(#bar)"/></g>
+        <g id="tip"><circle cx="42" cy="34" r="9.6" fill="url(#ball)"/></g>
+      </svg>
+    </button>
+      </div>
+    </div>
+  </section>
+
+<style>
+/* kovový výrobní štítek, písmo vyražené do plechu */
+.badge{display:flex;align-items:center;gap:9px;margin:0;padding:5px 8px 4px;border-radius:3px;white-space:nowrap;
+  font-size:13px;line-height:1.1;letter-spacing:1.1px;color:#1d1e20;-webkit-text-stroke:.3px #1d1e20;text-shadow:0 1px 0 rgba(255,255,255,.75),0 -.5px 0 rgba(0,0,0,.45);
+  background:repeating-linear-gradient(0deg,rgba(255,255,255,.07) 0 1px,rgba(0,0,0,.05) 1px 2px),linear-gradient(100deg,#8d8f92,#c9cacb 22%,#a3a5a7 45%,#d6d7d7 64%,#97999b 84%,#7c7e81);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -1px 0 rgba(0,0,0,.4),0 1px 1px #000,1px 3px 6px rgba(0,0,0,.65)}
+.badge i{flex:none;width:6px;height:6px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f4f4f4,#8b8d90 55%,#3b3c3e);box-shadow:0 0 0 .5px rgba(0,0,0,.55),0 1px 0 rgba(255,255,255,.5)}
+/* na počítači se ukazuje stejný panel v rozměru telefonu */
+@media (min-width:481px) and (min-height:521px){
+  main{max-width:402px;height:min(100vh,800px);margin-top:max(0px,(100vh - 800px)/2)}
+}
+/* telefon na šířku: vlevo stupnice a ovládání, vpravo knoflík */
+@media (orientation:landscape) and (max-height:520px){
+  main{--k:min(66vh,40vw);--p:clamp(88px,27vh,120px);max-width:860px;grid-template:auto minmax(0,1fr) auto auto/minmax(0,1.1fr) minmax(0,1fr);column-gap:20px;padding-block:12px}
+  h1{font-size:24px}.dial{grid-row:2;align-self:center;width:min(100%,66vh)}.ctl{grid-row:3/span 2}
+  .tune{grid-area:1/2/4/3;align-self:center}.badge{grid-area:4/2;margin-top:8px}
+}
+</style>
+  <p class="badge"><i></i><span>HOMEBREW BY OK1JDV</span><i></i></p>
+</main>
+
+<script>
+{
+// ---------- Nastavení ----------
+const F_MIN = 14000, F_MAX = 14070;   // kHz, CW segment 20 m
+const F_START = 14060;                // výchozí naladění
+const KHZ_PER_TURN = 10;              // kolik kHz přeladí jedna otáčka
+const DIMPLE_AT = -52;                // kde je dolík při výchozím naladění (stupně, 0 = vpravo)
+const COAST = 0.32;                   // doběh setrvačníku po švihnutí (s)
+
+const TAU = Math.PI * 2, RAD = Math.PI / 180;
+const $ = id => document.getElementById(id);
+const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+const calm = matchMedia('(prefers-reduced-motion:reduce)');
+const LIGHT = -118 * RAD, LX = Math.cos(LIGHT), LY = Math.sin(LIGHT);  // směr ke světlu
+
+let freq = F_START, power = true, dirty = true;
+
+// Plátno v rozlišení displeje; vrací kontext v CSS pixelech
+function fit(cv, w, h) {
+  const d = Math.min(3, devicePixelRatio || 1);
+  cv.width = Math.round(w * d); cv.height = Math.round(h * d);
+  const g = cv.getContext('2d'); g.setTransform(d, 0, 0, d, 0, 0); return g;
+}
+const layer = (w, h, paint) => { const c = document.createElement('canvas'); paint(fit(c, w, h)); return c; };
+
+// ---------- Povrch panelu: jemně vrásčitý černý lak. ZAMČENO 18. 12. 2026, neměnit. ----------
+{
+  const n = 220, c = document.createElement('canvas'), g = c.getContext('2d');
+  c.width = c.height = n;
+  let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  let h = Float32Array.from({ length: n * n }, rnd);
+  const at = (a, x, y) => a[((y + n) % n) * n + (x + n) % n];
+  for (let k = 0; k < 3; k++) h = h.map((_, i) => {
+    const x = i % n, y = i / n | 0; let s = 0;
+    for (let j = -1; j < 2; j++) for (let m = -1; m < 2; m++) s += at(h, x + m, y + j);
+    return s / 9;
+  });
+  const im = g.createImageData(n, n);
+  for (let i = 0; i < n * n; i++) {
+    const x = i % n, y = i / n | 0, v = clamp(23 + (at(h, x + 1, y + 1) - at(h, x - 1, y - 1)) * 120, 8, 48);
+    im.data.set([v, v * 1.02, v * 1.06, 255], i * 4);
+  }
+  g.putImageData(im, 0, 0);
+  document.body.style.backgroundImage = `radial-gradient(120% 70% at 30% 0,rgba(255,255,255,.07),transparent 60%),linear-gradient(transparent 50%,rgba(0,0,0,.45)),url(${c.toDataURL()})`;
+  document.body.style.backgroundSize = 'auto,auto,110px';
+}
+
+// ---------- Stupnice: kotouč otáčející se za výsečí ----------
+const S = {};
+function sector(g, o) {                       // obrys výseče zvětšený o o px, se zaoblenými rohy
+  const { cx, cy, ro, ri, half } = S, R = ro + o, r = ri - o, q = 9 + o * .6;
+  const a = half + o / ((ro + ri) / 2), p = (rad, an) => [cx + rad * Math.sin(an), cy - rad * Math.cos(an)];
+  const dO = q / R, dI = q / r;
+  g.beginPath();
+  g.arc(cx, cy, R, -Math.PI / 2 - a + dO, -Math.PI / 2 + a - dO);
+  g.quadraticCurveTo(...p(R, a), ...p(R - q, a));
+  g.lineTo(...p(r + q, a));
+  g.quadraticCurveTo(...p(r, a), ...p(r, a - dI));
+  g.arc(cx, cy, r, -Math.PI / 2 + a - dI, -Math.PI / 2 - a + dI, true);
+  g.quadraticCurveTo(...p(r, -a), ...p(r + q, -a));
+  g.lineTo(...p(R - q, -a));
+  g.quadraticCurveTo(...p(R, -a), ...p(R, -a + dO));
+  g.closePath();
+}
+function buildScale() {
+  const cv = $('scale'), w = cv.clientWidth, h = cv.clientHeight, u = w / 370;
+  if (!w) return;
+  Object.assign(S, { g: fit(cv, w, h), w, h, u, cx: w / 2, ro: 462 * u, ri: 322 * u, half: 21.6 * RAD });
+  S.cy = 13 * u + S.ro;
+  S.rt = S.ro - 17 * u;                       // poloměr, na kterém sedí rysky
+  S.perKHz = 11.8 * u / S.rt;                 // úhel na 1 kHz
+
+  S.back = layer(w, h, g => {
+    // rámeček
+    sector(g, 9 * u); g.save();
+    g.shadowColor = 'rgba(0,0,0,.8)'; g.shadowBlur = 14 * u; g.shadowOffsetY = 5 * u;
+    g.fillStyle = '#0c0c0d'; g.fill(); g.restore();
+    let l = g.createLinearGradient(0, 0, w * .25, h);
+    l.addColorStop(0, '#55575b'); l.addColorStop(.3, '#26272a'); l.addColorStop(1, '#101112');
+    g.fillStyle = l; g.fill();
+    sector(g, 7.6 * u); l = g.createLinearGradient(0, 0, w * .2, h);
+    l.addColorStop(0, '#1b1c1e'); l.addColorStop(1, '#2e2f32'); g.fillStyle = l; g.fill();
+    sector(g, 2 * u); g.fillStyle = '#070303'; g.fill();
+    // bílá stupnice, osvětlená bílou žárovičkou schovanou pod spodním okrajem okna: u ní září, ke krajům světlo slábne
+    sector(g, 0); g.save(); g.clip();
+    g.translate(w / 2, S.cy - S.ri + 10 * u); g.scale(1.22, 1);
+    l = g.createRadialGradient(0, 0, 0, 0, 0, 205 * u);
+    [[0, '#fff7dc'], [.16, '#fcecbb'], [.31, '#f0da9a'], [.5, '#d2ba7c'], [.72, '#a08b5b'], [1, '#625640']].forEach(([p, c]) => l.addColorStop(p, c));
+    g.fillStyle = l; g.fillRect(-w, -2 * h, 2 * w, 3 * h); g.restore();
+  });
+
+  S.front = layer(w, h, g => {
+    sector(g, 0); g.save(); g.clip();
+    // ryska na skle a její stín na kotouči, přes celou výšku okna
+    g.fillStyle = 'rgba(0,0,0,.22)'; g.fillRect(w / 2 + 1.9 * u, 0, 1.7 * u, h);
+    g.fillStyle = '#0b0a0a'; g.fillRect(w / 2 - .8 * u, 0, 1.6 * u, h);
+    // stín okraje okna
+    g.shadowColor = 'rgba(0,0,0,.8)'; g.shadowBlur = 13 * u; g.shadowOffsetY = 4 * u;
+    sector(g, 5 * u); g.lineWidth = 10 * u; g.strokeStyle = '#000'; g.stroke();
+    g.shadowColor = 'transparent';
+    // odlesk skla
+    const l = g.createLinearGradient(0, 0, w * .55, h);
+    l.addColorStop(0, 'rgba(255,255,255,.3)'); l.addColorStop(.42, 'rgba(255,255,255,.1)'); l.addColorStop(.425, 'rgba(255,255,255,0)');
+    g.fillStyle = l; g.fillRect(0, 0, w, h); g.restore();
+    // světlo žárovičky na spodní hraně rámečku
+    sector(g, 1.2 * u); g.lineWidth = 2.4 * u;
+    const lip = g.createRadialGradient(w / 2, S.cy - S.ri, 0, w / 2, S.cy - S.ri, 120 * u);
+    lip.addColorStop(0, 'rgba(255,238,178,.95)'); lip.addColorStop(.35, 'rgba(255,232,160,.4)'); lip.addColorStop(1, 'rgba(255,232,160,0)');
+    g.strokeStyle = lip; g.stroke();
+    // značky na rámečku
+    g.fillStyle = '#e9e7e2';
+    const tri = (y, d) => { g.beginPath(); g.moveTo(w / 2 - 5 * u, y); g.lineTo(w / 2 + 5 * u, y); g.lineTo(w / 2, y + d * 7 * u); g.fill(); };
+    tri(S.cy - S.ro - 7.5 * u, 1); tri(S.cy - S.ri + 7.5 * u, -1);
+  });
+}
+function drawScale() {
+  const { g, w, h, u, cx, cy, rt, perKHz, half } = S; if (!g) return;
+  g.clearRect(0, 0, w, h); g.drawImage(S.back, 0, 0, w, h);
+  g.save(); sector(g, 0); g.clip();
+  g.translate(cx, cy);
+  const span = (half + .16) / perKHz, a0 = Math.max(F_MIN, Math.ceil(freq - span)), a1 = Math.min(F_MAX, Math.floor(freq + span));
+  const ang = f => (f - freq) * perKHz;
+  // základní oblouk stupnice končí přesně na krajích segmentu
+  g.strokeStyle = '#121010'; g.lineWidth = 1.5 * u;
+  g.beginPath(); g.arc(0, 0, rt, -Math.PI / 2 + Math.max(ang(F_MIN), -1), -Math.PI / 2 + Math.min(ang(F_MAX), 1)); g.stroke();
+  g.textBaseline = 'alphabetic'; g.fillStyle = '#121010';
+  g.font = `${32.5 * u}px "DIN eng","DIN Alternate","Arial Narrow",sans-serif`;
+  // číslice v normálním řezu; ryska prochází mezerou za tečkou, ne číslicí
+  const word = (t, x, y, side) => { g.textAlign = side; g.fillText(t, x, y); };
+  for (let f = a0; f <= a1; f++) {
+    const big = f % 10 === 0, mid = f % 5 === 0, len = (big ? 34 : mid ? 25 : 14) * u, t = (big ? 3.6 : mid ? 2.2 : 1.4) * u;
+    g.save(); g.rotate(ang(f));
+    g.fillRect(-t / 2, -rt, t, len);
+    if (big) { const [mhz, khz] = (f / 1000).toFixed(3).split('.'), y = -rt + 73 * u; word(mhz + '.', -1.1 * u, y, 'right'); word(khz, 1.1 * u, y, 'left'); }
+    g.restore();
+  }
+  g.restore();
+  g.drawImage(S.front, 0, 0, w, h);
+  if (!power) { sector(g, 2.6 * u); g.fillStyle = 'rgba(10,10,11,.8)'; g.fill(); }
+}
+
+// ---------- Knoflík ----------
+const K = {};
+function buildKnob() {
+  const cv = $('knob'), w = cv.clientWidth; if (!w) return;
+  const R = w * .445, c = w / 2;
+  Object.assign(K, { g: fit(cv, w, w), w, R, c });
+  K.under = layer(w, w, g => {
+    // vržený stín a prohlubeň v panelu
+    g.save(); g.shadowColor = 'rgba(0,0,0,.85)'; g.shadowBlur = R * .16; g.shadowOffsetX = R * .035; g.shadowOffsetY = R * .075;
+    g.fillStyle = '#000'; g.beginPath(); g.arc(c, c, R * .99, 0, TAU); g.fill(); g.restore();
+  });
+  K.face = layer(w, w, g => {
+    g.translate(c, c);
+    const disc = (r, f) => { g.fillStyle = f; g.beginPath(); g.arc(0, 0, r * R, 0, TAU); g.fill(); };
+    const cone = stops => { const q = g.createConicGradient(LIGHT, 0, 0); stops.forEach(([p, k]) => q.addColorStop(p, k)); return q; };
+    // soustružené čelo: světlo na něm stojí, i když se knoflík točí
+    disc(1, cone([[0, '#4d4e52'], [.06, '#38393b'], [.17, '#1b1b1d'], [.3, '#131314'], [.43, '#1c1c1e'], [.5, '#2e2f31'], [.57, '#1c1c1e'], [.7, '#131314'], [.83, '#1b1b1d'], [.94, '#38393b'], [1, '#4d4e52']]));
+    let s = 11; const rnd = () => (s = s * 16807 % 2147483647) / 2147483647;
+    g.lineWidth = Math.max(.5, R * .0035);
+    for (let r = .02; r < .985; r += .0092) {
+      g.strokeStyle = rnd() > .5 ? `rgba(255,255,255,${.012 + rnd() * .035})` : `rgba(0,0,0,${.06 + rnd() * .16})`;
+      g.beginPath(); g.arc(0, 0, r * R, 0, TAU); g.stroke();
+    }
+    let l = g.createRadialGradient(LX * R * .3, LY * R * .3, 0, 0, 0, R);
+    l.addColorStop(0, 'rgba(255,255,255,.06)'); l.addColorStop(.6, 'rgba(0,0,0,0)'); l.addColorStop(.93, 'rgba(0,0,0,.3)'); l.addColorStop(1, 'rgba(0,0,0,.72)');
+    disc(1, l);
+  });
+}
+function drawKnob() {
+  const { g, w, R, c } = K; if (!g) return;
+  const turn = (freq - F_START) / KHZ_PER_TURN * TAU;
+  g.clearRect(0, 0, w, w); g.drawImage(K.under, 0, 0, w, w);
+  g.drawImage(K.face, 0, 0, w, w);
+
+  // dolík na prst: obíhá s knoflíkem, stín v něm ale drží směr světla
+  const a = turn + DIMPLE_AT * RAD, x = c + R * .65 * Math.cos(a), y = c + R * .65 * Math.sin(a), q = R * .232;
+  const circ = (r, f) => { g.fillStyle = f; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill(); };
+  const lin = (r, A, B) => { const l = g.createLinearGradient(x + LX * r, y + LY * r, x - LX * r, y - LY * r); l.addColorStop(0, A); l.addColorStop(1, B); return l; };
+  circ(q * 1.075, lin(q, '#0b0b0c', '#8b8c90'));
+  circ(q * 1.02, lin(q, '#020202', '#3c3d40'));
+  circ(q, lin(q, '#030303', '#37383b'));
+  const l = g.createRadialGradient(x - LX * q * .52, y - LY * q * .52, 0, x - LX * q * .3, y - LY * q * .3, q * .72);
+  l.addColorStop(0, 'rgba(255,255,255,.26)'); l.addColorStop(.5, 'rgba(255,255,255,.08)'); l.addColorStop(1, 'rgba(255,255,255,0)');
+  circ(q * .99, l);
+}
+
+// ---------- Kontrolky a vypínač ----------
+// Prozatím svítí obě. Později: červená = čeká na VVV, zelená = tón bzučáku zachycen.
+{
+  const lamp = c => {
+    const facets = Array.from({ length: 12 }, (_, i) => `<path d="M34 34 34 21.4" transform="rotate(${i * 30} 34 34)"/>`).join('');
+    return `<svg viewBox="14 14 42 42" aria-hidden="true"><circle class="lit" cx="34" cy="34" r="44" fill="url(#${c}Glow)"/>
+      <circle cx="35.4" cy="36.6" r="18.4" fill="#000" opacity=".5"/><circle cx="34" cy="34" r="17.6" fill="url(#ni)"/><circle cx="34" cy="34" r="14.8" fill="url(#nj)"/><circle cx="34" cy="34" r="13.4" fill="#060606"/>
+      <circle cx="34" cy="34" r="12.6" fill="url(#${c}Off)"/><circle class="lit" cx="34" cy="34" r="12.6" fill="url(#${c}On)"/>
+      <g stroke="#fff" stroke-width=".5" opacity=".2">${facets}</g><circle cx="34" cy="34" r="6.6" fill="none" stroke="#fff" stroke-width=".5" opacity=".22"/>
+      <ellipse cx="29.6" cy="27.4" rx="4.6" ry="2.5" transform="rotate(-36 29.6 27.4)" fill="#fff" opacity=".55"/></svg>`;
+  };
+  $('r1').innerHTML = lamp('r'); $('g1').innerHTML = lamp('g');
+  const pt = i => [42 + 16.6 * Math.cos(i * TAU / 6), 70 + 16.6 * Math.sin(i * TAU / 6)];
+  $('nut').innerHTML = Array.from({ length: 6 }, (_, i) => {
+    const m = (i + .5) * TAU / 6, v = 118 + 100 * (Math.cos(m) * LX + Math.sin(m) * LY) | 0;
+    return `<path d="M42 70 ${pt(i)} ${pt(i + 1)}Z" fill="rgb(${v},${v},${v + 2})"/>`;
+  }).join('') + `<circle cx="42" cy="70" r="13.6" fill="url(#ni)"/>`;
+}
+$('power').addEventListener('click', () => {
+  power = !power; dirty = true;
+  $('power').setAttribute('aria-checked', power); document.querySelector('main').classList.toggle('off', !power);
+});
+
+// ---------- Ladění ----------
+const knob = $('knob');
+let said = '';
+function tune(f) {                            // vrací false na dorazu
+  const n = clamp(f, F_MIN, F_MAX), free = n === f;
+  if (n !== freq) { freq = n; dirty = true; }
+  const t = freq.toFixed(1);
+  if (t !== said) {
+    said = t; knob.setAttribute('aria-valuenow', t);
+    knob.setAttribute('aria-valuetext', `14 ${t.slice(2).replace('.', ',')} kHz`);
+  }
+  return free;
+}
+let hold = null, spin = 0;                    // spin = rychlost doběhu v rad/s
+const angleAt = e => {
+  const b = knob.getBoundingClientRect(), x = e.clientX - b.left - b.width / 2, y = e.clientY - b.top - b.height / 2;
+  return { a: Math.atan2(y, x), r: Math.hypot(x, y) / (b.width / 2) };
+};
+knob.addEventListener('pointerdown', e => {
+  if (hold || e.button) return;
+  const p = angleAt(e); if (p.r > 1) return;
+  spin = 0; hold = { id: e.pointerId, a: p.a, t: e.timeStamp, v: 0 };
+  knob.setPointerCapture(e.pointerId); knob.classList.add('held');
+});
+knob.addEventListener('pointermove', e => {
+  if (!hold || e.pointerId !== hold.id) return;
+  for (const ev of (e.getCoalescedEvents?.().length ? e.getCoalescedEvents() : [e])) {
+    const p = angleAt(ev); let d = p.a - hold.a;
+    if (d > Math.PI) d -= TAU; if (d < -Math.PI) d += TAU;
+    hold.a = p.a;
+    if (p.r < .12) continue;                  // přes střed prst knoflík neotočí
+    tune(freq + d / TAU * KHZ_PER_TURN);
+    const dt = Math.max(1, ev.timeStamp - hold.t) / 1000; hold.t = ev.timeStamp;
+    hold.v += (d / dt - hold.v) * Math.min(1, dt / .045);
+  }
+});
+const release = e => {
+  if (!hold || e.pointerId !== hold.id) return;
+  const idle = e.timeStamp - hold.t > 70;
+  spin = e.type === 'pointerup' && !idle && !calm.matches && Math.abs(hold.v) > 1.2 ? clamp(hold.v, -26, 26) : 0;
+  hold = null; knob.classList.remove('held');
+};
+for (const t of ['pointerup', 'pointercancel', 'lostpointercapture']) knob.addEventListener(t, release);
+knob.addEventListener('wheel', e => { e.preventDefault(); spin = 0; tune(freq - clamp(e.deltaY || -e.deltaX, -120, 120) * .004); }, { passive: false });
+knob.addEventListener('keydown', e => {
+  const step = { ArrowRight: .1, ArrowUp: .1, ArrowLeft: -.1, ArrowDown: -.1, PageUp: 1, PageDown: -1 }[e.key];
+  if (step) tune(Math.round((freq + step) * 10) / 10); else if (e.key === 'Home') tune(F_MIN); else if (e.key === 'End') tune(F_MAX); else return;
+  spin = 0; e.preventDefault();
+});
+
+// ---------- Smyčka ----------
+let last = 0;
+function frame(now) {
+  const dt = Math.min(.05, (now - last) / 1000); last = now;
+  if (spin) {
+    if (!tune(freq + spin * dt / TAU * KHZ_PER_TURN)) spin = 0;
+    spin *= Math.exp(-dt / COAST);
+    if (Math.abs(spin) < .05) spin = 0;
+  }
+  if (dirty) { dirty = false; drawScale(); drawKnob(); }
+  requestAnimationFrame(frame);
+}
+const sizes = new ResizeObserver(() => { buildScale(); buildKnob(); dirty = true; });
+sizes.observe($('scale')); sizes.observe(knob);
+document.fonts?.load('34px "DIN eng"', '14.060').then(() => { dirty = true; }, () => {});
+tune(F_START);
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
